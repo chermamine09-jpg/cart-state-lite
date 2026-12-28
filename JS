@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createCart } from '../src/index.js';
+
+test('adds, increments, updates, and summarizes cart items', () => {
+  const cart = createCart();
+  cart.addItem({ id: 'sku-1', name: 'Notebook', price: 12.5 });
+  cart.addItem({ id: 'sku-1', name: 'Notebook', price: 12.5, qty: 2 });
+  cart.addItem({ id: 'sku-2', name: 'Pen', price: 2.5 });
+
+  assert.deepEqual(cart.getSummary({ taxRate: 0.19, discount: 5 }), {
+    count: 4,
+    subtotal: 40,
+    discount: 5,
+    tax: 6.65,
+    total: 41.65,
+  });
+
+  cart.setQty('sku-1', 0);
+  assert.equal(cart.getItems().length, 1);
+});
